@@ -1,0 +1,51 @@
+button.table-button {
+  width: 70px;
+  margin-bottom: 10px;
+}
+
+
+input[type='checkbox'] {
+  transform: scale(2);
+  margin: 10px;
+}
+
+
+tr {
+  width: 100%;
+}
+
+td {
+  width: 100%;
+}
+
+tr.title-row{
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 10px;
+  border-bottom: 0px;
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 0px;
+}
+
+
+tr.description-row{
+  border: 0px;
+}
+
+tr.description-row td{
+  padding: 10px 10px 10px 50px;
+}
+
+tr.buttons-row{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+
+
+
+

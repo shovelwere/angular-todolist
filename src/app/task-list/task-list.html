@@ -1,0 +1,11 @@
+  <div class="task-list container-sm">
+    <table class="table">
+      <tbody>
+        @for (task of tasks; track $index) {
+        <app-task-row [task]="task" (editTaskEvent)="onEditByIndex($index)" (deleteTaskEvent)="onDeleteByIndex($index)"></app-task-row>
+        }@empty {
+        <h5>No tasks yet!</h5>
+        }
+      </tbody>
+    </table>
+  </div>

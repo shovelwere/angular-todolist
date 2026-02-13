@@ -1,0 +1,27 @@
+h5{
+
+  text-align: center;
+}
+
+.form-text-input{
+  margin-bottom: 15px;
+}
+
+
+.task-list{
+  display: flex;
+  align-content: flex-start;
+  min-height: 70px;
+  max-height: 52dvh;
+  overflow-y: auto;
+}
+
+@media only screen and (min-width: 600px) {
+  .task-list {max-height: 65dvh;}
+}
+
+@media only screen and (min-width: 768px) {
+  .task-list {max-height: 67dvh;}
+}
+
+

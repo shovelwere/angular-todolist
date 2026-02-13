@@ -1,0 +1,15 @@
+h1.app-title{
+  text-align: center;
+  padding-top: 25px;
+}
+
+
+button.form-button{
+  margin-right: 15px;
+}
+
+.task-form{
+  height: 300px;
+  margin-bottom: 20px;
+}
+
