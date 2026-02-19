@@ -5,7 +5,7 @@
   <form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
     <div class="mb-3">
       <label for="taskName" class="form-label">
-        {{ editMode ? 'Edit Task' : 'Enter the task' }}
+        {{ isEditing ? 'Edit Task' : 'Enter the task' }}
       </label>
       <input [(ngModel)]="formModel.name" name="newTask" type="text" class="form-control form-text-input" id="taskName"
         placeholder="Do the dishes" maxlength="27" required>
@@ -16,12 +16,12 @@
 
       <div class="mt-3">
 
-        @if (!editMode) {
+        @if (!isEditing) {
         <button type="submit" class="btn btn-primary form-button">
           Add Task
         </button>
         }@else {
-        <button type="button" (click)="onEdit(taskIndex, myForm)" class="btn btn-primary form-button">
+        <button type="button" (click)="onEdit(myForm)" class="btn btn-primary form-button">
           Update Task
         </button>
         <button type="button" (click)="onCancel()" class="btn btn-secondary form-button ms-2">

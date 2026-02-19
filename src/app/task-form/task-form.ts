@@ -10,30 +10,25 @@ import { UpperCasePipe } from '@angular/common';
   templateUrl: './task-form.html',
   styleUrl: './task-form.css',
 })
-export class TaskForm implements OnChanges{
-
- @Input()
-  title!: string;
-
-  @Input()
-  tasks!: Array<Task>;
-
-  @Input()
-  editMode!: boolean;
-
-  @Input()
-  taskIndex!: number;
+export class TaskForm implements OnChanges {
+  @Input() title!: string;
+  @Input() tasks!: Task[];
+  @Input() taskIndex!: number | null; // index ou modo de edição
 
   @Output() stopEditing = new EventEmitter<void>();
 
   formModel = {
     name: '',
-    description: ''
+    description: '',
   };
 
+  get isEditing(): boolean {
+    return this.taskIndex !== null && this.taskIndex >= 0;
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.editMode && this.tasks[this.taskIndex]) {
-      const taskToEdit = this.tasks[this.taskIndex];
+    if (this.isEditing && this.tasks[this.taskIndex!]) {
+      const taskToEdit = this.tasks[this.taskIndex!];
       this.formModel.name = taskToEdit.name;
       this.formModel.description = taskToEdit.description;
     } else {
@@ -42,22 +37,21 @@ export class TaskForm implements OnChanges{
     }
   }
 
-
   onSubmit(form: any) {
     this.tasks.push({
       name: this.formModel.name,
       description: this.formModel.description,
-      isCompleted: false
+      isCompleted: false,
     });
     this.resetLocalForm(form);
   }
 
-  onEdit(index: number, form: any) {
-    console.log(this.editMode);
-    this.tasks[index] = {
-      ...this.tasks[index],
+  onEdit(form: any) {
+    const idx = this.taskIndex!;
+    this.tasks[idx] = {
+      ...this.tasks[idx],
       name: this.formModel.name,
-      description: this.formModel.description
+      description: this.formModel.description,
     };
     this.resetLocalForm(form);
     this.stopEditing.emit();

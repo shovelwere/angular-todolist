@@ -14,30 +14,31 @@ import { Task } from './models/task';
 export class App {
   protected readonly title: string = 'tasker';
 
-  @Output()
-  tasks = new Array<Task>();
+  tasks: Task[] = [];
+  taskIndexToEdit!: number | null; // null quando não há edição
 
-  editMode: boolean;
-  taskIndexToEdit: number;
-
-  constructor(){
-    this.editMode = false;
-    this.taskIndexToEdit = 0;
-  }
 
   deleteAndUpdateTasks(index: number){
     this.tasks.splice(index, 1);
+
+    // caso deletou uma tarefa em modo de edição, encerrar edição
+    if (this.taskIndexToEdit === index) {
+      this.disableEditMode();
+    } else if (this.taskIndexToEdit !== null && this.taskIndexToEdit > index){
+      // corrige o index quando uma tarefa é removida antes da tarefa em modo de edição atual (caso exista)
+      this.taskIndexToEdit = this.taskIndexToEdit - 1;
+    }
   }
 
   enableEditMode(index: number){
     this.taskIndexToEdit = index;
-    this.editMode = true;
   }
   // Add this method
   disableEditMode() {
-    this.editMode = false;
-    this.taskIndexToEdit = 0; // Reset index to ensure clean state
+    this.taskIndexToEdit = null; // null = sem edição ativa
   }
+
+
 
 
 }

@@ -1,6 +1,15 @@
 <div class="container-sm main-container">
-    <app-task-form [title]="title" [tasks]="tasks" [editMode]="editMode" [taskIndex]="taskIndexToEdit" (stopEditing)="disableEditMode()"/>
-    <app-task-list [tasks]="tasks" (editTaskByIndexEvent)="enableEditMode($event)" (deleteTaskByIndexEvent)="deleteAndUpdateTasks($event)"/>
+    <app-task-form
+    [title]="title"
+    [tasks]="tasks"
+    [taskIndex]="taskIndexToEdit"
+    (stopEditing)="disableEditMode()"/>
+
+    <app-task-list
+    [tasks]="tasks"
+    (editTaskByIndexEvent)="enableEditMode($event)"
+    (deleteTaskByIndexEvent)="deleteAndUpdateTasks($event)"/>
+
 </div>
 
 

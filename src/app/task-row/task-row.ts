@@ -1,10 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Task } from '../models/task';
 
 
 @Component({
   selector: 'app-task-row',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './task-row.html',
   styleUrl: './task-row.css',
 })
@@ -20,5 +21,9 @@ export class TaskRow {
   }
   onEdit(){
     this.editTaskEvent.emit(true);
+  }
+
+  taskClasses(){
+    return {'task-complete': this.task.isCompleted == true};
   }
 }
