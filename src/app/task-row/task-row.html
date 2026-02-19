@@ -1,20 +1,17 @@
 <div [class]="taskClasses()">
-  <tr class="title-row">
-    <td>
+  <div class="title-row">
       <input type="checkbox" [(ngModel)]="task.isCompleted" name="completeCheckbox">
       {{task.name}}
-    </td>
-  </tr>
+  </div>
 
-  @if(task.description != ""){
-  <tr class="description-row">
-    <td>
+
+  <div class="description-row">
+    @if(task.description != ""){
       {{task.description}}
-    </td>
-  </tr>
-  }
+    }
+
 </div>
-<tr class="buttons-row">
-  <button class="btn btn-warning table-button" (click)="onEdit()">Edit</button>
-  <button class="btn btn-danger table-button" (click)="onDelete()">Delete</button>
-</tr>
+<div class="buttons-row">
+  <button class="btn btn-warning" (click)="onEdit()">Edit</button>
+  <button class="btn btn-danger" (click)="onDelete()">Delete</button>
+</div>

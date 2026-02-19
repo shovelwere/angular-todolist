@@ -1,4 +1,4 @@
-button.table-button {
+button {
   width: 70px;
   margin-bottom: 10px;
 }
@@ -10,18 +10,13 @@ input[type='checkbox'] {
 }
 
 
-tr {
+div {
   width: 100%;
 }
 
-td {
-  width: 100%;
-}
 
-tr.title-row{
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
+div.title-row{
+  padding-top: 10px;
   gap: 10px;
   border-bottom: 0px;
   font-size: 24px;
@@ -29,16 +24,12 @@ tr.title-row{
   margin-bottom: 0px;
 }
 
-
-tr.description-row{
+div.description-row{
   border: 0px;
-}
-
-tr.description-row td{
   padding: 10px 10px 10px 50px;
 }
 
-tr.buttons-row{
+div.buttons-row{
   display: flex;
   justify-content: flex-end;
   gap: 10px;

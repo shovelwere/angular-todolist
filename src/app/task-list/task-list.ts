@@ -1,8 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Task } from '../models/task';
-import { TaskRow } from '../task-row/task-row';
-
-
+import { TaskRow, TaskAction } from '../task-row/task-row';
+import { Task } from '../services/task-store';
 
 @Component({
   selector: 'app-task-list',
@@ -14,18 +12,10 @@ export class TaskList {
   @Input()
   tasks!: Array<Task>;
 
-  @Output() deleteTaskByIndexEvent = new EventEmitter<number>();
-  @Output() editTaskByIndexEvent = new EventEmitter<number>();
+  @Output() action = new EventEmitter<TaskAction>();
 
-  onDeleteByIndex(index: number){
-    this.deleteTaskByIndexEvent.emit(index);
-
+  onRowAction(event: TaskAction){
+    this.action.emit(event);
   }
-
-  onEditByIndex(index: number){
-    this.editTaskByIndexEvent.emit(index);
-  }
-
-
 
 }

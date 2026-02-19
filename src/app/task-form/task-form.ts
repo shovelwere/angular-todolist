@@ -1,8 +1,10 @@
-import { Component, EventEmitter, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, inject, OnChanges, SimpleChanges } from '@angular/core';
 import { Input } from '@angular/core';
-import { Task } from '../models/task';
 import { FormsModule } from '@angular/forms';
 import { UpperCasePipe } from '@angular/common';
+import { Task, TaskStore } from '../services/task-store';
+
+
 
 @Component({
   selector: 'app-task-form',
@@ -12,10 +14,9 @@ import { UpperCasePipe } from '@angular/common';
 })
 export class TaskForm implements OnChanges {
   @Input() title!: string;
-  @Input() tasks!: Task[];
   @Input() taskIndex!: number | null; // index ou modo de edição
 
-  @Output() stopEditing = new EventEmitter<void>();
+  private store = inject(TaskStore);
 
   formModel = {
     name: '',
@@ -26,39 +27,41 @@ export class TaskForm implements OnChanges {
     return this.taskIndex !== null && this.taskIndex >= 0;
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (this.isEditing && this.tasks[this.taskIndex!]) {
-      const taskToEdit = this.tasks[this.taskIndex!];
-      this.formModel.name = taskToEdit.name;
-      this.formModel.description = taskToEdit.description;
+  ngOnChanges(_: SimpleChanges): void {
+    if (this.isEditing) {
+      const idx = this.taskIndex!;
+      const tasks = this.store.tasks(); // signal snapshot
+      const taskToEdit = tasks[idx];
+      if (taskToEdit){
+        this.formModel.name = taskToEdit.name;
+        this.formModel.description = taskToEdit.description;
+      }
     } else {
-      this.formModel.name = '';
-      this.formModel.description = '';
+      this.formModel = {name: '', description: ''};
     }
   }
 
   onSubmit(form: any) {
-    this.tasks.push({
+    this.store.add({
       name: this.formModel.name,
       description: this.formModel.description,
       isCompleted: false,
-    });
+    } as Task);
     this.resetLocalForm(form);
   }
 
   onEdit(form: any) {
     const idx = this.taskIndex!;
-    this.tasks[idx] = {
-      ...this.tasks[idx],
+    this.store.update(idx, {
       name: this.formModel.name,
       description: this.formModel.description,
-    };
+    });
+    this.store.stopEdit();
     this.resetLocalForm(form);
-    this.stopEditing.emit();
   }
 
   onCancel() {
-    this.stopEditing.emit();
+    this.store.stopEdit();
   }
 
   private resetLocalForm(form: any) {
