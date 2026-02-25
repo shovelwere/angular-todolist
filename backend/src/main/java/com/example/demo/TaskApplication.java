@@ -1,15 +1,13 @@
-package com.learning.taskerbackend;
-
+package com.example.demo;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class TaskerBackendApplication {
+public class TaskApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(TaskerBackendApplication.class, args);
+        SpringApplication.run(TaskApplication.class, args);
     }
-
 
 }

@@ -1,10 +1,10 @@
-package com.learning.taskerbackend;
+package com.example.demo;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class TaskerBackendApplicationTests {
+class TaskApplicationTest {
 
     @Test
     void contextLoads() {

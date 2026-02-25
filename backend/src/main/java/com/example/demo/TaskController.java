@@ -1,4 +1,4 @@
-package com.learning.taskerbackend;
+package com.example.demo;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -42,7 +42,8 @@ public class TaskController {
     }
 
     @DeleteMapping("/{id}")
-        public void deleteTask(@PathVariable Long id){
-            taskRepository.deleteById(id);
-        }
+    public void deleteTask(@PathVariable Long id){
+        taskRepository.deleteById(id);
     }
+}
+

@@ -1,4 +1,4 @@
-package com.learning.taskerbackend;
+package com.example.demo;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

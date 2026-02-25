@@ -1,4 +1,4 @@
-package com.learning.taskerbackend;
+package com.example.demo;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -24,3 +24,4 @@ public class Task {
     private String description;
     private Boolean isCompleted;
 }
+
