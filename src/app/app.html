@@ -1,8 +1,13 @@
+<router-outlet>
+
 <div class="container-sm main-container">
-  <app-task-form [title]="title" [taskIndex]="taskStore.editingIndex()" />
+  <app-task-form [title]="title" />
 
   <div class="container-sm task-list">
-        <app-task-list [tasks]="taskStore.tasks()" (action)="onTaskListAction($event)" />
+        <app-task-list (action)="onTaskListAction($event)" />
   </div>
 
 </div>
+
+</router-outlet>
+

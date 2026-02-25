@@ -1,0 +1,38 @@
+
+<div class="modal-header">
+      <h5 class="modal-title">Edit Task</h5>
+      <button type="button" class="btn-close" aria-label="Close" (click)="cancel()"></button>
+    </div>
+
+    <div class="modal-body">
+      <form [formGroup]="form">
+        <div class="mb-3">
+          <label class="form-label" for="name">Task Title</label>
+          <input
+            class="form-control"
+            formControlName="name"
+            id="name"
+            required
+            maxlength="100"
+          />
+
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="description">Description</label>
+          <textarea
+            class="form-control"
+            formControlName="description"
+            id="description"
+            rows="2"
+          ></textarea>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      <button class="btn btn-primary" [disabled]="!form.controls.name" (click)="save()">
+        Save
+      </button>
+    </div>

@@ -1,15 +1,16 @@
 <div [class]="taskClasses()">
   <div class="title-row">
-      <input type="checkbox" [(ngModel)]="task.isCompleted" name="completeCheckbox">
-      {{task.name}}
+    <input type="checkbox" [(ngModel)]="task.isCompleted" name="completeCheckbox" (ngModelChange)="onToggleComplete()">
+    {{task.name}}
   </div>
 
 
   <div class="description-row">
-    @if(task.description != ""){
-      {{task.description}}
+    @if(task.description !== ""){
+    {{task.description}}
     }
 
+  </div>
 </div>
 <div class="buttons-row">
   <button class="btn btn-warning" (click)="onEdit()">Edit</button>

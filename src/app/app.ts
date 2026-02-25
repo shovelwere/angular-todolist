@@ -1,13 +1,14 @@
 import { Component, inject} from '@angular/core';
-import { TaskList } from './task-list/task-list';
-import { TaskForm } from './task-form/task-form';
-import { TaskStore } from './services/task-store';
-import { TaskAction } from './task-row/task-row';
+import { TaskList } from './components/task-list/task-list';
+import { TaskForm } from './components/task-form/task-form';
+import { TaskStore } from './services/task-store/task-store';
+import { TaskAction } from './components/task-row/task-row';
+import { RouterOutlet } from '@angular/router';
 
 
 @Component({
   selector: 'app-root',
-  imports: [TaskList, TaskForm],
+  imports: [TaskList, TaskForm, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -17,7 +18,6 @@ export class App {
   taskStore = inject(TaskStore);
 
   onTaskListAction(event: TaskAction){
-    console.log('[App] incoming action', event);
     switch (event.type){
       case 'edit':
         this.taskStore.startEdit(event.index);

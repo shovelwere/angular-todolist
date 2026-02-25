@@ -1,0 +1,40 @@
+<div class="task-form task-entry container-sm">
+  <div>
+    <h1 class="app-title">{{title | uppercase}}</h1>
+  </div>
+  <form [formGroup]="form" (ngSubmit)="onSubmitReactive()">
+    <div class="mb-3">
+      <label for="taskName" class="form-label">
+        Enter the task
+      </label>
+      <input type="text" class="form-control form-text-input" id="taskName" formControlName="name"
+        placeholder="Do the dishes" />
+
+      @if (nameCtrl.invalid && (nameCtrl.touched || nameCtrl.dirty)) {
+        @if(nameCtrl.errors?.['required']){
+        <div class="text-danger mt-1">
+          A tarefa precisa ter um nome.
+        </div>
+        }
+        @else if (nameCtrl.errors?.['maxlength']) {
+        <div class="text-danger mt-1">
+          O nome deve ter no máximo 50 caracteres.
+        </div>
+        }
+      }
+    </div>
+    <div class="mb-3">
+      <label for="taskDescription" class="form-label">Description</label>
+      <textarea class="form-control" id="taskDescription" formControlName="description" rows="2"
+        placeholder="Task details..."></textarea>
+
+      <div class="mt-3">
+
+        <button type="submit" class="btn btn-primary form-button">
+          Add Task
+        </button>
+
+      </div>
+    </div>
+  </form>
+</div>
